@@ -1,7 +1,7 @@
-"use client";
-
 import LayoutWrapper from "@/components/LayoutWrapper";
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export const dynamic = "force-dynamic";
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return <LayoutWrapper>{children}</LayoutWrapper>;
 }

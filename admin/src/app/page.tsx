@@ -1,22 +1,24 @@
 "use client";
 
-import { AuthProvider, useAuth } from "@/lib/auth";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+export const dynamic = "force-dynamic";
 
 export default function HomePage() {
-  const { user, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading) {
-      if (user && user.role === "admin") {
+    const token = localStorage.getItem("admin_token");
+    const user = localStorage.getItem("admin_user");
+    try {
+      if (token && user && JSON.parse(user).role === "admin") {
         router.push("/dashboard/");
-      } else {
-        router.push("/login/");
+        return;
       }
-    }
-  }, [loading, user, router]);
+    } catch { /* fall through */ }
+    router.push("/login/");
+  }, [router]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">

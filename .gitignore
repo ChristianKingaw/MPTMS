@@ -1,0 +1,8 @@
+node_modules/
+.next/
+vendor/
+tourist/node_modules/
+tourist/.next/
+tour_guide/node_modules/
+admin/node_modules/
+admin/.next/

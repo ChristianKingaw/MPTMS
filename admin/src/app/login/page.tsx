@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useAuth } from "@/lib/auth";
 import { useRouter } from "next/navigation";
+import { login as apiLogin } from "@/lib/api";
 import { MapPin } from "lucide-react";
 
 export default function LoginPage() {
@@ -10,7 +10,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
   const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -18,7 +17,12 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      await login(email, password);
+      const res = await apiLogin(email, password);
+      if (res.user.role !== "admin") {
+        throw new Error("Only admin accounts can access this panel.");
+      }
+      localStorage.setItem("admin_token", res.token);
+      localStorage.setItem("admin_user", JSON.stringify(res.user));
       router.push("/dashboard/");
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Invalid credentials.";
