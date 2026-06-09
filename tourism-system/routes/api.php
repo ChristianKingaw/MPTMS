@@ -105,4 +105,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(functi
 
     // Analytics
     Route::get('/analytics', [AnalyticsController::class, 'dashboard']);
+
+    // Users management
+    Route::apiResource('/users', \App\Http\Controllers\Api\Admin\UserController::class)->only(['index', 'show', 'update']);
 });
